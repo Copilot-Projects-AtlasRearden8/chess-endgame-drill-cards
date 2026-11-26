@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="A quiet, offline-friendly trainer for essential king-and-pawn and rook endgame ideas.">
+    <title>Endgame Field Notes — Chess Drill Cards</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Endgame Field Notes home">
+          <span class="wordmark-icon" aria-hidden="true">♟</span>
+          <span>Endgame <strong>Field Notes</strong></span>
+        </a>
+        <span class="offline-label"><span aria-hidden="true"></span> Works offline</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A small study deck</p>
+        <h1 id="page-title">Make the endgame<br><em>feel simpler.</em></h1>
+        <p class="intro-copy">One position at a time. Look at the board, make a plan, then turn the card over for the idea behind it.</p>
+      </section>
+
+      <section class="trainer" aria-label="Endgame flashcards">
+        <div class="deck-bar">
+          <div class="filters" role="group" aria-label="Filter cards">
+            <button class="filter-button is-active" data-filter="all" type="button" aria-pressed="true">All ideas</button>
+            <button class="filter-button" data-filter="king-pawn" type="button" aria-pressed="false">King &amp; pawn</button>
+            <button class="filter-button" data-filter="rook" type="button" aria-pressed="false">Rook endings</button>
+          </div>
+          <span class="card-count" id="card-count" aria-live="polite"></span>
+        </div>
+
+        <article class="card" id="flashcard" aria-live="polite">
+          <div class="card-topline">
+            <span class="category-tag" id="card-category"></span>
+            <span class="concept-number" id="card-number"></span>
+          </div>
+          <div class="position-layout">
+            <div class="board-wrap">
+              <div class="board" id="board" role="img"></div>
+              <p class="board-caption" id="board-caption"></p>
+            </div>
+            <div class="card-copy">
+              <p class="eyebrow" id="prompt-label">Your move</p>
+              <h2 id="card-title"></h2>
+              <p id="card-prompt"></p>
+              <div class="fen-block">
+                <span>Position (FEN)</span>
+                <code id="card-fen"></code>
+              </div>
+            </div>
+          </div>
+          <div class="answer" id="answer" hidden>
+            <div class="answer-rule">
+              <span class="answer-icon" aria-hidden="true">✳</span>
+              <div>
+                <p class="eyebrow">The idea</p>
+                <h3 id="answer-title"></h3>
+                <p id="answer-copy"></p>
+              </div>
+            </div>
+            <p class="hint-line"><strong>Remember:</strong> <span id="card-takeaway"></span></p>
+          </div>
+          <div class="card-actions">
+            <button class="button button-quiet" id="previous-button" type="button">← Previous</button>
+            <button class="button button-primary" id="reveal-button" type="button" aria-expanded="false">Show the idea</button>
+            <button class="button button-quiet" id="next-button" type="button">Next →</button>
+          </div>
+        </article>
+        <button class="shuffle-button" id="shuffle-button" type="button">↻ <span>Shuffle this deck</span></button>
+      </section>
+
+      <footer class="footer">
+        <p>These are study positions, not engine-checked move puzzles. FEN records the board; it does not explain the plan.</p>
+        <p>Made for curious learners by <strong>Asdale Dynamics, LLC</strong>.</p>
+      </footer>
+    </main>
+  </body>
+</html>
